@@ -1,0 +1,321 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Tokens alineados al kit de marca del cliente */
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.2 0 0);
+  --card: oklch(0.98 0.01 95);
+  --card-foreground: oklch(0.2 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.2 0 0);
+  /* Primarios de marca: Pink (#ed80a6) y Light Blue (#57c1e8) */
+  --primary: #ed80a6;
+  --primary-foreground: #ffffff;
+  --secondary: #57c1e8;
+  --secondary-foreground: #0b2a36;
+  --muted: oklch(0.97 0.02 85);
+  --muted-foreground: oklch(0.45 0 0);
+  /* Acento sugerido (magenta de marca #cc007b) */
+  --accent: #cc007b;
+  --accent-foreground: #ffffff;
+  /* Estados */
+  --destructive: #e9414d;
+  --destructive-foreground: #ffffff;
+  --border: oklch(0.92 0.01 85);
+  --input: #ffffff;
+  --ring: color-mix(in oklch, var(--primary) 30%, transparent);
+  /* Charts aproximados a la paleta */
+  --chart-1: var(--primary);
+  --chart-2: var(--secondary);
+  --chart-3: var(--accent);
+  --chart-4: #820064; /* Purple */
+  --chart-5: #8e6135; /* Medium Brown */
+  --radius: 1rem;
+  --sidebar: #ffffff;
+  --sidebar-foreground: oklch(0.2 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: #063042;
+  --sidebar-border: oklch(0.9 0.01 85);
+  --sidebar-ring: color-mix(in oklch, var(--primary) 30%, transparent);
+
+  /* Variables auxiliares del kit */
+  --brand-light-blue: #57c1e8;
+  --brand-pink: #ed80a6;
+  --brand-magenta: #cc007b;
+  --brand-purple: #820064;
+  --brand-dark-purple: #582353;
+  --brand-medium-brown: #8e6135;
+  --brand-red: #e9414d;
+}
+
+.dark {
+  --background: oklch(0.145 0 0);
+  --foreground: oklch(0.985 0 0);
+  --card: oklch(0.145 0 0);
+  --card-foreground: oklch(0.985 0 0);
+  --popover: oklch(0.145 0 0);
+  --popover-foreground: oklch(0.985 0 0);
+  --primary: #ed80a6;
+  --primary-foreground: #ffffff;
+  --secondary: #57c1e8;
+  --secondary-foreground: #e6f7fd;
+  --muted: oklch(0.269 0 0);
+  --muted-foreground: oklch(0.708 0 0);
+  --accent: #cc007b;
+  --accent-foreground: #ffffff;
+  --destructive: #e9414d;
+  --destructive-foreground: #ffffff;
+  --border: oklch(0.269 0 0);
+  --input: oklch(0.269 0 0);
+  --ring: color-mix(in oklch, var(--primary) 30%, transparent);
+  --chart-1: var(--primary);
+  --chart-2: var(--secondary);
+  --chart-3: var(--accent);
+  --chart-4: #9ad5f5;
+  --chart-5: #8e6135;
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: var(--primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--secondary);
+  --sidebar-accent-foreground: #e6f7fd;
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: color-mix(in oklch, var(--primary) 30%, transparent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Tipografías del kit: Lobster (display) y Gotham Rounded (cuerpo, UI) con fallbacks */
+  --font-pacifico: "Lobster", cursive;
+  --font-poppins: "Gotham Rounded", "Poppins", "Nunito", system-ui, sans-serif;
+  --font-nunito: "Gotham Rounded", "Nunito", system-ui, sans-serif;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-poppins);
+  }
+
+  /* Added accessibility and performance optimizations */
+
+  /* Skip link for keyboard navigation */
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 6px;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 8px;
+    text-decoration: none;
+    border-radius: 4px;
+    z-index: 1000;
+    transition: top 0.3s;
+  }
+
+  .skip-link:focus {
+    top: 6px;
+  }
+
+  /* Keyboard navigation indicators */
+  .keyboard-navigation *:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Lazy loading placeholder */
+  img.lazy {
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  img.lazy.loaded {
+    opacity: 1;
+  }
+
+  /* Scroll animations */
+  .animate-on-scroll {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .animate-on-scroll.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Added scroll animations for better UX */
+  .scroll-animate {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    transition-delay: calc(var(--animation-order, 0) * 0.1s);
+  }
+
+  .scroll-animate.animate {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Smooth scroll behavior */
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* High contrast mode support */
+  @media (prefers-contrast: high) {
+    :root {
+      --background: oklch(1 0 0);
+      --foreground: oklch(0 0 0);
+      --border: oklch(0 0 0);
+    }
+  }
+
+  /* Reduced motion support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Focus indicators for better accessibility */
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+  }
+
+  /* Loading states */
+  .loading {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .loading::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    animation: loading 1.5s infinite;
+  }
+
+  @keyframes loading {
+    0% {
+      left: -100%;
+    }
+    100% {
+      left: 100%;
+    }
+  }
+
+  /* Print styles */
+  @media print {
+    .no-print {
+      display: none !important;
+    }
+
+    body {
+      background: white !important;
+      color: black !important;
+    }
+  }
+
+  /* Gradiente principal con colores de marca */
+  .bakery-gradient {
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+  }
+
+  /* Added drip effect for decorative elements */
+  .drip-effect::after {
+    content: "";
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 20px;
+    height: 20px;
+    background: inherit;
+    border-radius: 50% 50% 50% 0;
+    transform: translateX(-50%) rotate(45deg);
+  }
+
+  /* Added mobile slider styles for product cards */
+  .products-slider {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .products-slider::-webkit-scrollbar {
+    display: none;
+  }
+
+  .products-slider {
+    scroll-snap-type: x mandatory;
+  }
+
+  .products-slider > div > * {
+    scroll-snap-align: start;
+  }
+}
+
+/* Google Fonts segun kit (sustituciones de disponibilidad): Lobster, Poppins, Nunito */
+@import url("https://fonts.googleapis.com/css2?family=Lobster&family=Poppins:wght@300;400;600;700&family=Nunito:wght@300;400;500;600&display=swap");
